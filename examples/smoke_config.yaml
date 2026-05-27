@@ -1,0 +1,13 @@
+model:
+  model_type: Parallel MT
+  embed_dim: 16
+  d_state: 8
+  ssm_ratio: 2.0
+  depth: 0
+  drop_path_rate: 0.0
+  num_classes: 3
+  conv3d_channel: 4
+  conv3d_kernel_1: [3, 3, 3]
+  conv3d_kernel_2: [5, 5, 5]
+  conv3d_kernel_3: [7, 7, 7]
+  dim_patch: 12

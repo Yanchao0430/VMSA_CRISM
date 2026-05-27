@@ -1,0 +1,3 @@
+License pending.
+
+This release package is prepared for source-code review and repository setup. Add the final project license before public redistribution.

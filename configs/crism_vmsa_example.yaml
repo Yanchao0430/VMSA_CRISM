@@ -1,0 +1,101 @@
+seed: 0
+seeds: [0]
+device: cuda
+
+data:
+  manifest_path: data/manifests/crism_scene_manifest.json
+  exclude_scenes: []
+  drop_raw_labels: [0]
+  min_scene_valid_pixels: 50
+
+split:
+  mode: patch_disjoint
+  train_frac: 0.7
+  val_frac: 0.1
+  connectivity: 2
+  min_group_pixels: 3
+
+preprocess:
+  reduced_dim: 30
+  patch_size: 11
+  valid_exclude_all_zero: true
+  fit_on_train_only: true
+  max_noise_samples: 50000
+  use_mnf: false
+
+augmentation:
+  flip: true
+  rotate: true
+  gaussian_noise_std: 0.0
+  spectral_jitter_std: 0.0
+
+train:
+  epochs: 40
+  batch_size: 32
+  num_workers: 0
+  lr: 0.0005
+  weight_decay: 0.01
+  grad_clip: 5.0
+  mixup_alpha: 0.3
+  mixup_weight: 0.0
+
+loss:
+  label_smoothing: 0.03
+  use_class_weights: true
+  max_class_weight: 5.0
+
+model:
+  use_cr_branch: true
+  model_type: Parallel MT
+  embed_dim: 32
+  d_state: 16
+  ssm_ratio: 2.0
+  depth: 3
+  drop_path_rate: 0.1
+  conv3d_channel: 32
+  conv3d_kernel_1: [5, 5, 5]
+  conv3d_kernel_2: [7, 7, 7]
+  conv3d_kernel_3: [9, 9, 9]
+
+spectral:
+  wavelengths: data/wavelengths/crism_248bands_wavelengths.npy
+  continuum_method: upper_convex_hull
+  diagnostic_intervals:
+    - [1.38, 1.43]
+    - [1.90, 1.98]
+    - [2.19, 2.23]
+    - [2.24, 2.28]
+    - [2.29, 2.32]
+    - [2.33, 2.37]
+    - [2.38, 2.43]
+  zscore_per_patch: true
+
+physprior:
+  proto_weight: 0.05
+  proto_warmup_epochs: 10
+  proto_momentum: 0.95
+  proto_temperature: 0.07
+  proto_dim: 128
+  gate_weight: 0.0005
+  cr_hidden: 8
+  fusion_alpha: 0.2
+  aux_logit_scale: 0.1
+  diagnostic_weight: 0.04
+  pair_margin_weight: 0.025
+  pair_margin: 0.2
+  confusing_pairs_canonical: []
+
+subset:
+  label_table: analysis/label_mapping.csv
+  canonical_mode: eval
+  target_labels: []
+  min_train_samples: 150
+  min_val_samples: 30
+  min_test_samples: 30
+
+ratioing:
+  bland_dataset_path: data/zenodo/CRISM_bland_unratioed.mat
+
+analysis:
+  group_tag: crism
+  variant_tag: vmsa
